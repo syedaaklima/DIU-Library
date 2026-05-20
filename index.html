@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIU Library</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      font-family: 'Inter', sans-serif; 
+    }
+
+    body { 
+      background-color: #f4f6f9;
+      min-height: 100vh;
+    }
+
+    nav {
+      background: #003b8e;
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 18px rgba(0, 32, 96, 0.22);
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      height: 45px;
+      width: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: white;
+      padding: 3px;
+    }
+
+    .logo-text {
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px; 
+    }
+
+    .nav-item {
+      color: #f1f6ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-item:hover { 
+      color: #ffc107; 
+    }
+
+    .btn-feedback {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 14px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-feedback:hover { 
+      background: white; 
+      color: #003b8e; 
+    }
+
+    .btn-admin {
+      background: #ffc107; 
+      color: #003b8e;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      display: inline-block;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-admin:hover { 
+      background: #e0a800; 
+      transform: translateY(-1px); 
+    }
+
+    .hero { 
+      min-height: calc(100vh - 75px);
+      padding: 120px 20px;
+      text-align: center;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      background-image:
+        linear-gradient(rgba(0, 32, 96, 0.72), rgba(0, 32, 96, 0.82)),
+        url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80");
+
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    .hero h2 { 
+      font-size: 56px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: white;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero p { 
+      font-size: 22px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 28px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .explore-btn {
+      background: #ffc107;
+      color: #002060;
+      text-decoration: none;
+      padding: 14px 34px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .explore-btn:hover {
+      background: #e0a800;
+      transform: translateY(-2px);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      opacity: 0; 
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 2000;
+    }
+
+    .modal-overlay:target { 
+      opacity: 1; 
+      pointer-events: auto; 
+    }
+
+    .modal-box {
+      background: white; 
+      padding: 35px; 
+      border-radius: 16px;
+      width: 100%; 
+      max-width: 480px; 
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      transform: translateY(-30px); 
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay:target .modal-box { 
+      transform: translateY(0); 
+    }
+
+    .close-btn { 
+      position: absolute; 
+      top: 15px; 
+      right: 20px; 
+      text-decoration: none; 
+      font-size: 28px; 
+      color: #aaa; 
+      font-weight: bold; 
+    }
+
+    .close-btn:hover { 
+      color: #000; 
+    }
+
+    .modal-box h3 { 
+      margin-bottom: 20px; 
+      color: #003b8e; 
+      font-size: 22px; 
+      font-weight: 700; 
+      border-bottom: 2px solid #f4f6f9; 
+      padding-bottom: 10px;
+    }
+
+    .input-group { 
+      margin-bottom: 15px; 
+      text-align: left;
+    }
+
+    .input-group label { 
+      display: block; 
+      margin-bottom: 6px; 
+      font-size: 14px; 
+      font-weight: 600; 
+      color: #333; 
+    }
+
+    .input-group input, 
+    .input-group textarea,
+    .input-group select {
+      width: 100%; 
+      padding: 12px; 
+      border: 1px solid #cdd5e0; 
+      border-radius: 8px; 
+      font-size: 14px; 
+      outline: none; 
+      background: #f8fafc; 
+      transition: all 0.2s;
+    }
+
+    .input-group input:focus, 
+    .input-group textarea:focus,
+    .input-group select:focus { 
+      border-color: #003b8e; 
+      background: #fff; 
+      box-shadow: 0 0 0 3px rgba(0, 59, 142, 0.15); 
+    }
+
+    .question-option {
+      margin-top: -5px;
+      margin-bottom: 18px;
+      background: #f0f6ff;
+      border: 1px solid #cfe0ff;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .question-option summary {
+      cursor: pointer;
+      color: #003b8e;
+      font-size: 14px;
+      font-weight: 600;
+      list-style: none;
+    }
+
+    .question-option summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .question-option summary::after {
+      content: " +";
+      float: right;
+      font-weight: 700;
+    }
+
+    .question-option[open] summary::after {
+      content: " -";
+    }
+
+    .question-box {
+      margin-top: 12px;
+    }
+
+    .single-question {
+      background: #ffffff;
+      border: 1px solid #d9e6ff;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .single-question p {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .answer-options {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .answer-options label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #444;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .answer-options input {
+      cursor: pointer;
+      accent-color: #003b8e;
+    }
+
+    .submit-btn { 
+      color: white; 
+      border: none; 
+      width: 100%; 
+      padding: 12px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-size: 16px; 
+      font-weight: 600; 
+      transition: background 0.2s; 
+    }
+
+    .admin-submit { 
+      background: #003b8e; 
+    }
+
+    .admin-submit:hover { 
+      background: #002b6b; 
+    }
+
+    .feedback-submit { 
+      background: #28a745; 
+    }
+
+    .feedback-submit:hover { 
+      background: #218838; 
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo-area">
+      <img 
+        src="data:image/png;base64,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" 
+        alt="DIU Logo" 
+        class="nav-logo"
+      >
+      <h1 class="logo-text">DIU Library</h1>
+    </div>
+
+    <div class="nav-links">
+      <a href="#" class="nav-item">Home</a>
+
+      <a href="https://www.youtube.com/watch?v=WAzpoW99UUc" class="nav-item" target="_blank">
+        About Library 
+      </a>
+
+      <a href="#feedbackModal" class="btn-feedback">💬 Feedback</a>
+      <a href="#adminModal" class="btn-admin">Admin Login</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h2>Welcome to DIU Library</h2>
+    <p>Your digital place for books, study resources, and library information.</p>
+
+    <a href="https://library.daffodilvarsity.edu.bd/" target="_blank" class="explore-btn">
+      Explore Library
+    </a>
+  </section>
+
+  <div id="feedbackModal" class="modal-overlay">
+    <div class="modal-box">
+      <a href="#" class="close-btn">&times;</a>
+
+      <h3>Student Feedback</h3>
+
+      <form id="feedbackForm">
+        <div class="input-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+          <label for="registration">Registration ID</label>
+          <input type="text" id="registration" placeholder="Enter your registration ID" required>
+        </div>
+
+        <div class="input-group">
+          <label for="number">Number</label>
+          <input type="tel" id="number" placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="input-group">
+          <label for="department">Department</label>
+          <select id="department" required>
+            <option value="">Select Department</option>
+
+            <option value="CSE">CSE</option>
+            <option value="SWE">SWE</option>
+            <option value="MCT">MCT</option>
+            <option value="CIS">CIS</option>
+            <option value="ITM">ITM</option>
+
+            <option value="EEE">EEE</option>
+            <option value="Civil">Civil</option>
+            <option value="Textile">Textile</option>
+            <option value="Architecture">Architecture</option>
+            <option value="RME">RME</option>
+            <option value="ICE">ICE</option>
+
+            <option value="BBA">BBA</option>
+            <option value="Management">Management</option>
+            <option value="Real Estate">Real Estate</option>
+            <option value="Tourism">Tourism</option>
+            <option value="Entrepreneurship">Entrepreneurship</option>
+            <option value="Accounting">Accounting</option>
+
+            <option value="English">English</option>
+            <option value="Law">Law</option>
+            <option value="Journalism">Journalism</option>
+            <option value="Development Studies">Development Studies</option>
+
+            <option value="Pharmacy">Pharmacy</option>
+            <option value="Nutrition">Nutrition</option>
+            <option value="Public Health">Public Health</option>
+            <option value="Environmental Science">Environmental Science</option>
+            <option value="Agriculture Science">Agriculture Science</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="semester">Semester</label>
+          <select id="semester" required>
+            <option value="">Select Semester</option>
+            <option value="1st">1st Semester</option>
+            <option value="2nd">2nd Semester</option>
+            <option value="3rd">3rd Semester</option>
+            <option value="4th">4th Semester</option>
+            <option value="5th">5th Semester</option>
+            <option value="6th">6th Semester</option>
+            <option value="7th">7th Semester</option>
+            <option value="8th">8th Semester</option>
+            <option value="9th">9th Semester</option>
+            <option value="10th">10th Semester</option>
+            <option value="11th">11th Semester</option>
+            <option value="12th">12th Semester</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="feedback">Feedback</label>
+          <textarea id="feedback" rows="4" placeholder="Write your feedback" required></textarea>
+        </div>
+
+        <details class="question-option">
+          <summary>Library Related Questions</summary>
+
+          <div class="question-box">
+
+            <div class="single-question">
+              <p>1. Are you facing any problems while using the library?</p>
+              <div class="answer-options">
+                <label><input type="radio" name="libraryUsingProblem" value="Yes"> Yes</label>
+                <label><input type="radio" name="libraryUsingProblem" value="No"> No</label>
+              </div>
+            </div>
+
+            <div class="single-question">
+              <p>2. Are you facing any problems while borrowing or returning books?</p>
+              <div class="answer-options">
+                <label><input type="radio" name="borrowReturnProblem" value="Yes"> Yes</label>
+                <label><input type="radio" name="borrowReturnProblem" value="No"> No</label>
+              </div>
+            </div>
+
+            <div class="single-question">
+              <p>3. Are the required books easily available in the library?</p>
+              <div class="answer-options">
+                <label><input type="radio" name="bookAvailability" value="Yes"> Yes</label>
+                <label><input type="radio" name="bookAvailability" value="No"> No</label>
+              </div>
+            </div>
+
+            <div class="single-question">
+              <p>4. Is the behavior of the library staff good?</p>
+              <div class="answer-options">
+                <label><input type="radio" name="staffBehavior" value="Yes"> Yes</label>
+                <label><input type="radio" name="staffBehavior" value="No"> No</label>
+              </div>
+            </div>
+
+            <div class="single-question">
+              <p>5. Is the reading environment in the library good?</p>
+              <div class="answer-options">
+                <label><input type="radio" name="readingEnvironment" value="Yes"> Yes</label>
+                <label><input type="radio" name="readingEnvironment" value="No"> No</label>
+              </div>
+            </div>
+
+            <div class="single-question">
+              <p>6. Do you have any other library-related problems or suggestions?</p>
+              <div class="answer-options">
+                <label><input type="radio" name="otherProblem" value="Yes"> Yes</label>
+                <label><input type="radio" name="otherProblem" value="No"> No</label>
+              </div>
+            </div>
+
+          </div>
+        </details>
+
+        <button type="submit" class="submit-btn feedback-submit">Submit Feedback</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal-overlay">
+    <div class="modal-box">
+      <a href="#" class="close-btn">&times;</a>
+
+      <h3>Admin Login</h3>
+
+      <form id="adminForm">
+        <div class="input-group">
+          <label for="adminUsername">Username</label>
+          <input type="text" id="adminUsername" placeholder="Enter username" required>
+        </div>
+
+        <div class="input-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="submit-btn admin-submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const feedbackForm = document.getElementById("feedbackForm");
+    const adminForm = document.getElementById("adminForm");
+
+    const sheetURL = "https://script.google.com/macros/s/AKfycbxGXsGzEfuvC4cxlYHeZy8yorRaWPiyCb0wXCKUryOJ4U0dD24ZG35gq6vCXlRZsxfL/exec";
+
+    const googleSheetLink = "https://docs.google.com/spreadsheets/d/195iBgONB8hqA_wwAjlwUQ3JfR2fzjjOKfd4WdJn-g2A/edit?gid=0#gid=0";
+
+    feedbackForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const registration = document.getElementById("registration").value;
+      const number = document.getElementById("number").value;
+      const department = document.getElementById("department").value;
+      const semester = document.getElementById("semester").value;
+      const feedback = document.getElementById("feedback").value;
+
+      const libraryUsingProblem = document.querySelector('input[name="libraryUsingProblem"]:checked')?.value || "";
+      const borrowReturnProblem = document.querySelector('input[name="borrowReturnProblem"]:checked')?.value || "";
+      const bookAvailability = document.querySelector('input[name="bookAvailability"]:checked')?.value || "";
+      const staffBehavior = document.querySelector('input[name="staffBehavior"]:checked')?.value || "";
+      const readingEnvironment = document.querySelector('input[name="readingEnvironment"]:checked')?.value || "";
+      const otherProblem = document.querySelector('input[name="otherProblem"]:checked')?.value || "";
+
+      const feedbackData = {
+        name: name,
+        email: email,
+        registrationId: registration,
+        number: number,
+        department: department,
+        semester: semester,
+        feedback: feedback,
+        libraryUsingProblem: libraryUsingProblem,
+        borrowReturnProblem: borrowReturnProblem,
+        bookAvailability: bookAvailability,
+        staffBehavior: staffBehavior,
+        readingEnvironment: readingEnvironment,
+        otherProblem: otherProblem
+      };
+
+      fetch(sheetURL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(feedbackData)
+      })
+      .then(() => {
+        alert("Feedback submitted successfully!");
+        feedbackForm.reset();
+        window.location.href = "#";
+      })
+      .catch(() => {
+        alert("Something went wrong. Please try again.");
+      });
+    });
+
+    adminForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById("adminUsername").value;
+      const password = document.getElementById("adminPassword").value;
+
+      if (username === "admin" && password === "1234") {
+        alert("Login Successful! Google Sheet opening now.");
+        adminForm.reset();
+        window.location.href = "#";
+        window.open(googleSheetLink, "_blank");
+      } else {
+        alert("Wrong username or password. Hint: admin / 1234");
+      }
+    });
+  </script>
+
+</body>
+</html>
